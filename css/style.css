@@ -903,6 +903,24 @@ footer {
   /* Product cards: no left/right padding on mobile */
   .part { padding-left: 0; padding-right: 0; }
 
+  /* Footer: brand full width, link columns side by side, tighter spacing (mobile only) */
+  footer { padding: var(--space-6) 0 var(--space-5); }
+  .foot-grid { grid-template-columns: 1fr 1fr; gap: var(--space-5) var(--space-4); margin-bottom: var(--space-5); }
+  .foot-grid .foot-col:first-child { grid-column: 1 / -1; }
+  .foot-col h3 { margin-bottom: var(--space-2); }
+  /* Shop links run in a row; This Build and Follow sit side by side (mobile only) */
+  .foot-grid .foot-col:nth-child(2) { grid-column: 1 / -1; }
+  .foot-grid .foot-col:nth-child(2) ul { display: flex; flex-wrap: wrap; column-gap: 0; }
+  .foot-grid .foot-col:nth-child(2) li + li::before { content: "|"; padding: 0 var(--space-2); opacity: .5; }
+  .foot-bottom { align-items: center; text-align: center; gap: var(--space-3); }
+  .foot-bottom .socials { flex-wrap: wrap; justify-content: center; gap: var(--space-2) var(--space-4); }
+
+  /* Get The Kit button: full width (mobile only) */
+  .kit-grid .btn.primary { width: 100%; min-width: 0; }
+
+  /* Track car grid: vertical gap between rows (mobile only) */
+  .build-grid.full .part-grid.five { row-gap: 8px; }
+
   /* Product cards: 2 x 2 */
   .part-grid, .part-grid.five { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
