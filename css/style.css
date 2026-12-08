@@ -176,6 +176,9 @@ h1, h2, h3, h4, p, dl, dd, ul { margin: 0; }
 }
 header .brand-logo { height: 75px; }
 footer .brand-logo { height: 36px; }
+/* Line breaks that only apply on mobile */
+br.m-only { display: none; }
+.m-pipe { display: none; }
 /* Hamburger is shown on mobile only (see the mobile block at the end) */
 .menu-toggle { display: none; }
 .nav {
@@ -859,11 +862,26 @@ footer {
 
 /* MOBILE ONLY (max-width: 767px): nothing below changes tablet or desktop */
 @media (max-width: 767px) {
+  /* Product button footer: one line so buttons stretch to the same height (mobile only) */
+  .part-foot { flex-wrap: nowrap; }
+
+  /* H&R Springs label breaks onto three lines so its button matches Flowmaster */
+  br.m-only { display: inline; }
+  /* Footer address: one line with a separator on mobile */
+  br.m-hide { display: none; }
+  .m-pipe { display: inline; }
+
+  /* Square-ish corners: 4px on buttons (circles stay round) */
+  :root { --btn-radius: 4px; }
+
+  /* Total Sold: centred across the full width of the stat grid */
+  .statbar-inner .stat:last-child { grid-column: 1 / -1; }
+
   /* Hamburger button, top right */
   .menu-toggle {
     display: inline-flex; flex-direction: column; justify-content: center; align-items: center;
     gap: 5px; width: 44px; height: 44px; padding: 0;
-    background: transparent; border: 1px solid var(--rule); border-radius: 8px; cursor: pointer;
+    background: transparent; border: 1px solid var(--rule); border-radius: 4px; cursor: pointer;
   }
   .menu-toggle span { display: block; width: 20px; height: 2px; background: var(--ink); }
 
@@ -908,17 +926,31 @@ footer {
   .foot-grid { grid-template-columns: 1fr 1fr; gap: var(--space-5) var(--space-4); margin-bottom: var(--space-5); }
   .foot-grid .foot-col:first-child { grid-column: 1 / -1; }
   .foot-col h3 { margin-bottom: var(--space-2); }
-  /* Shop links run in a row; This Build and Follow sit side by side (mobile only) */
-  .foot-grid .foot-col:nth-child(2) { grid-column: 1 / -1; }
-  .foot-grid .foot-col:nth-child(2) ul { display: flex; flex-wrap: wrap; column-gap: 0; }
-  .foot-grid .foot-col:nth-child(2) li + li::before { content: "|"; padding: 0 var(--space-2); opacity: .5; }
+  /* Shop and This Build sit side by side as vertical link lists (mobile only) */
+  .foot-grid .foot-col:nth-child(2) ul { display: block; }
+  .foot-grid .foot-col:nth-child(2) li + li::before { content: none; }
   /* Follow column: extra left padding (mobile only) */
-  .foot-grid .foot-col:nth-child(4) { padding-left: 36px; }
+  .foot-grid .foot-col:nth-child(4) { padding-left: 0; }
   .foot-bottom { align-items: center; text-align: center; gap: var(--space-3); }
   .foot-bottom .socials { flex-wrap: wrap; justify-content: center; gap: var(--space-2) var(--space-4); }
 
   /* Get The Kit button: full width (mobile only) */
   .kit-grid .btn.primary { width: 100%; min-width: 0; }
+
+  /* Follow: large icon buttons in one horizontal row (mobile only) */
+  .foot-grid .foot-col:nth-child(4) { grid-column: 1 / -1; }
+  .foot-grid .foot-col:nth-child(4) ul { display: flex; gap: var(--space-3); }
+  .foot-grid .foot-col:nth-child(4) li { flex: 1 1 0; min-width: 0; }
+  .foot-grid .foot-col:nth-child(4) li a {
+    justify-content: center; width: 100%; min-height: 56px;
+    font-size: 0; /* visible label hidden; sr-only text remains for screen readers */
+    background: var(--bg-2); border: 1px solid var(--rule); border-radius: var(--btn-radius);
+  }
+  .foot-grid .foot-col:nth-child(4) li a .social-icon { width: 24px; height: 24px; margin-right: 0; }
+  .foot-grid .foot-col:nth-child(4) li a:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Product grids: edge to edge on mobile (cancels the 16px page gutter) */
+  .build-grid { margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter)); }
 
   /* Track car grid: vertical gap between rows (mobile only) */
   .build-grid.full .part-grid.five { row-gap: 8px; }
