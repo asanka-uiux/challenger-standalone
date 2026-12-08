@@ -949,6 +949,9 @@ footer {
   .foot-grid .foot-col:nth-child(4) li a .social-icon { width: 24px; height: 24px; margin-right: 0; }
   .foot-grid .foot-col:nth-child(4) li a:hover { border-color: var(--accent); color: var(--accent); }
 
+  /* Kit note (FI-BRNDKT line): centred (mobile only) */
+  .kit-note { text-align: center; }
+
   /* Outer frame around each product section: no border (mobile only) */
   .build-grid { border: 0; }
 
