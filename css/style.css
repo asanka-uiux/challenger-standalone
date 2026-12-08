@@ -949,8 +949,14 @@ footer {
   .foot-grid .foot-col:nth-child(4) li a .social-icon { width: 24px; height: 24px; margin-right: 0; }
   .foot-grid .foot-col:nth-child(4) li a:hover { border-color: var(--accent); color: var(--accent); }
 
-  /* Product grids: edge to edge on mobile (cancels the 16px page gutter) */
-  .build-grid { margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter)); }
+  /* Outer frame around each product section: no border (mobile only) */
+  .build-grid { border: 0; }
+
+  /* Product photo frame: no border (mobile only) */
+  .part-photo { border: 0; }
+
+  /* Product cards: no box border (mobile only) */
+  .part { border-right: none; border-bottom: none; }
 
   /* Track car grid: vertical gap between rows (mobile only) */
   .build-grid.full .part-grid.five { row-gap: 8px; }
