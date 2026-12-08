@@ -510,7 +510,7 @@ section { padding: var(--section-py) 0; position: relative; }
   display: block;
   position: absolute; inset: 0;
 }
-.build-wide { border-bottom: 1px solid var(--rule); height: clamp(220px, 26vw, 380px); overflow: hidden; position: relative; background: var(--bg-2); }
+.build-wide { margin-top: 12px; height: clamp(220px, 26vw, 380px); overflow: hidden; position: relative; background: var(--bg-2); }
 .build-wide img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 
 /* Part grid */
@@ -532,7 +532,7 @@ section { padding: var(--section-py) 0; position: relative; }
   min-height: 240px;
 }
 /* Track car section only: edge-to-edge row, 8px column gaps, 12px top gap */
-.build-grid.full .part-grid.five { padding: 12px 0 0; column-gap: 8px; row-gap: 0; }
+.build-grid.full .part-grid.five { padding: 0; column-gap: 8px; row-gap: 0; }
 .build-grid.full .part-grid.five .part:first-child { padding-left: 0; }
 .build-grid.full .part-grid.five .part:last-child { padding-right: 0; }
 .part:hover { background: var(--bg-2); }
@@ -807,8 +807,8 @@ footer {
 
   .video-sub { font-size: var(--fs-h2); }
 
-  .build-grid { grid-template-columns: 240px 1fr; }
-  .build-aside { border-right: 1px solid var(--rule); border-bottom: none; }
+  .build-grid { grid-template-columns: 1fr 240px; }
+  .build-aside { order: 2; border-left: 1px solid var(--rule); border-bottom: none; }
   .build-hero { flex: 1; aspect-ratio: auto; }
   .build-grid.full { grid-template-columns: 1fr; }
   .part-grid { grid-template-columns: repeat(4, 1fr); }
