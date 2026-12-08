@@ -176,6 +176,8 @@ h1, h2, h3, h4, p, dl, dd, ul { margin: 0; }
 }
 header .brand-logo { height: 75px; }
 footer .brand-logo { height: 36px; }
+/* Hamburger is shown on mobile only (see the mobile block at the end) */
+.menu-toggle { display: none; }
 .nav {
   display: none;
   gap: var(--space-5);
@@ -852,4 +854,55 @@ footer {
     transform: none !important;
     animation: none !important;
   }
+}
+
+
+/* MOBILE ONLY (max-width: 767px): nothing below changes tablet or desktop */
+@media (max-width: 767px) {
+  /* Hamburger button, top right */
+  .menu-toggle {
+    display: inline-flex; flex-direction: column; justify-content: center; align-items: center;
+    gap: 5px; width: 44px; height: 44px; padding: 0;
+    background: transparent; border: 1px solid var(--rule); border-radius: 8px; cursor: pointer;
+  }
+  .menu-toggle span { display: block; width: 20px; height: 2px; background: var(--ink); }
+
+  /* Dropdown with the three links */
+  .mobile-menu {
+    position: absolute; top: 100%; left: 0; right: 0;
+    display: flex; flex-direction: column;
+    background: rgba(8, 14, 28, 0.98);
+    border-bottom: 1px solid var(--rule);
+    padding: var(--space-2) var(--gutter);
+  }
+  .mobile-menu[hidden] { display: none !important; }
+  .mobile-menu a {
+    display: flex; align-items: center; min-height: 48px;
+    font-family: "Barlow Condensed", system-ui, sans-serif;
+    font-size: 16px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--ink); border-bottom: 1px solid var(--rule);
+  }
+  .mobile-menu a:last-child { border-bottom: none; }
+
+  /* Video section: stacked buttons, each full width */
+  .video-links { flex-direction: column; }
+  .video-links .btn { width: 100%; justify-content: center; }
+
+  /* Builds section: three jump buttons on one line */
+  .build-jump { flex-wrap: nowrap; gap: var(--space-2); }
+  .build-jump .btn {
+    flex: 1 1 0; min-width: 0; min-height: 36px;
+    padding: 8px 6px; justify-content: center;
+    font-size: 12px; letter-spacing: .06em;
+  }
+
+  /* Reveal gap and product button line height (mobile only) */
+  .reveal { gap: 8px; }
+  .part-shop { line-height: 1.14; }
+
+  /* Product cards: no left/right padding on mobile */
+  .part { padding-left: 0; padding-right: 0; }
+
+  /* Product cards: 2 x 2 */
+  .part-grid, .part-grid.five { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
